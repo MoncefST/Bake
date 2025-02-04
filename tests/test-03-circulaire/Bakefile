@@ -1,14 +1,11 @@
-main: a.o b.o c.o
-	gcc a.o b.o c.o -o main
+main: a b c
+	gcc a b c -o main
 
-a.o: a.c a.h b.h
-	gcc -Wall -Werror -Wextra -c a.c -o a.o
+a: a.c a.h b.h
+	gcc -Wall -Werror -Wextra -Pendatic -c a.c -o a
 
-b.o: b.c b.h c.h
-	gcc -Wall -Werror -Wextra -c b.c -o b.o
+b: b.c b.h c.h
+	gcc -Wall -Werror -Wextra -Pendatic -c b.c -o b
 
-c.o: c.c c.h a.h
-	gcc -Wall -Werror -Wextra -c c.c -o c.o
-
-clean:
-	rm -f a.o b.o c.o main
+c: c.c c.h a.h
+	gcc -Wall -Werror -Wextra -Pendatic -c c.c -o c

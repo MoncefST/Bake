@@ -15,7 +15,7 @@ public class BakeCLI {
     /*
      * Mode debug activé ou non
      */
-    private boolean debug;
+    private static boolean debug;
 
     /*
      * Liste des arguments passés en ligne de commande
@@ -30,7 +30,7 @@ public class BakeCLI {
      * @see Main
      */
     public BakeCLI(String[] args){
-        this.debug = false;
+        debug = false;
         this.targets = new ArrayList<>();
         parseArgs(args);
     }
@@ -54,7 +54,7 @@ public class BakeCLI {
      * Permet de savoir si le mode debug est activé ou non.
      * @return true si le mode debug est activé, false sinon
      */
-    public boolean isDebug(){ return debug; }
+    public static boolean isDebug(){ return debug; }
 
     /**
      * Permet de récupérer les arguments autres que "-d" passés en ligne de commande
