@@ -10,12 +10,12 @@ public class BakeEngine {
     public BakeEngine() {
         this.parser = new BakefileParser("Bakefile");
         this.resolver = new DependencyResolver(BakeCLI.isDebug());
-        this.executor = new CommandExecutor(BakeCLI.isDebug());
     }
     
     public void run() {
         List<Rule> rules = parser.parse();
         List<Rule> rulesToBuild = resolver.resolve(rules, BakeCLI.getTargets());
+        this.executor = new CommandExecutor(BakeCLI.isDebug(), resolver.isCircular());
         
         for (Rule rule : rulesToBuild) {
             executor.execute(rule);
