@@ -20,7 +20,7 @@ public class BakeCLI {
     /*
      * Liste des arguments passés en ligne de commande
      */
-    private List<String> targets;
+    private static List<String> targets;
 
     /**
      * Constructeur de la classe BakeCLI
@@ -31,7 +31,7 @@ public class BakeCLI {
      */
     public BakeCLI(String[] args){
         debug = false;
-        this.targets = new ArrayList<>();
+        targets = new ArrayList<>();
         parseArgs(args);
     }
 
@@ -60,5 +60,5 @@ public class BakeCLI {
      * Permet de récupérer les arguments autres que "-d" passés en ligne de commande
      * @return
      */
-    public List<String> getTargets(){ return targets; }
+    public static List<String> getTargets(){ return targets; }
 }

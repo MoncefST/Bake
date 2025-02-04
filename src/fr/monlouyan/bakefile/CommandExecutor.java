@@ -15,10 +15,13 @@ public class CommandExecutor {
             return;
         }
 
-        if (!rule.needsUpdate()){
-            System.out.println("bake: '" + rule.getName() + "' is up to date.");
+        if (!rule.needsUpdate()) {
+            if (rule.getName().equals(BakefileParser.getFirstTarget())) {
+                System.out.println("bake: '" + rule.getName() + "' is up to date.");
+            }
             return;
         }
+        
         
         try {
             for (String command : rule.getCommands()) {

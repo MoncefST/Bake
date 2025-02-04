@@ -16,8 +16,9 @@ public class Main{
      * @return void
      */
     public static void main(String[] args){
+        @SuppressWarnings("unused")
         BakeCLI cli = new BakeCLI(args);
-        BakeEngine engine = new BakeEngine(cli);
+        BakeEngine engine = new BakeEngine();
         engine.run();
     }
 }

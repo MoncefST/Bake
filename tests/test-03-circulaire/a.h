@@ -1,6 +1,6 @@
 #ifndef A_H
 #define A_H
 
-void functionA();
+void functionA(void);
 
 #endif

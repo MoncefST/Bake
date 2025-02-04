@@ -1,7 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "a.h"
 
-void functionC() {
-    printf("Function C called\n");
-    functionA();  // Appelle une fonction de a.c -> dépendance circulaire
+void functionC(void) {
+    printf("Fonction C appelée\n");
+    return;
 }

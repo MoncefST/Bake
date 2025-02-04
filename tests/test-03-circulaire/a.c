@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include "b.h"
 
-void functionA() {
-    printf("Function A called\n");
-    functionB();  // Appelle une fonction de b.c
+void functionA(void) {
+    printf("Fonction A appelée\n");
+    functionB();
 }
 
-int main() {
+int main(void) {
     functionA();
     return 0;
 }
