@@ -16,6 +16,11 @@ public class BakefileParser {
     
     public List<Target> parse() {
         List<Target> targets = new ArrayList<>();
+        if (!Files.exists(Paths.get(filename))) {
+            System.out.println("*** No targets specified and no makefile found.  Stop.");
+            System.exit(1);
+        }
+        
         try {
             List<String> lines = Files.readAllLines(Paths.get(filename));
             for (String line : lines) {
@@ -31,6 +36,6 @@ public class BakefileParser {
             e.printStackTrace();
         }
         return targets;
-    }
+    }    
     
 }
