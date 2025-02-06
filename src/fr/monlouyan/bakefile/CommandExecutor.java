@@ -81,7 +81,7 @@ public class CommandExecutor {
         // On affiche "up to date" seulement après avoir traité TOUTES les règles
         // et seulement si AUCUNE règle n'avait besoin d'être mise à jour
         if (rule.getName().equals(BakefileParser.getFirstTarget()) && !needsUpdate) {
-            System.out.println("bake: '" + rule.getName() + "' is up to date.");
+            System.out.println("bake: `" + rule.getName() + "' is up to date.");
         }
     }
 }
