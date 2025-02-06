@@ -11,3 +11,5 @@ Bake est un utilitaire de compilation inspiré de `make`, conçu pour gérer la 
 - Moncef STITI - [@stiti](https://grond.iut-fbleau.fr/stiti)
 - Louay DARDOURI - [@dardouri](https://grond.iut-fbleau.fr/dardouri)
 - Yanis HAMOUDI - [@hamoudi](https://grond.iut-fbleau.fr/hamoudi)
+
+![Image](https://dwarves.iut-fbleau.fr/~stiti/SUIVI-PROJET/DEV3.2/image.php)
