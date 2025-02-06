@@ -113,8 +113,10 @@ public class Rule {
             if (BakeCLI.isDebug()) {
                 System.out.println("Debug : Dependency '" + dependency + "' last modified at " + TimestampManager.formatTimestamp(depTimestamp));
             }
-            
-            if (!depFile.exists() && !dependency.isEmpty()) {
+
+            boolean hasRule = BakeEngine.hasRule(dependency);
+
+            if (!depFile.exists() && !dependency.isEmpty() && !hasRule) {
                 System.out.println("bake: *** No rule to make target '" + dependency + "', needed by '" + name + "'.  Stop.");
                 System.exit(1);
             }

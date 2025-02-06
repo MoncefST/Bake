@@ -54,7 +54,7 @@ public class BakefileParser {
         if (!Files.exists(Paths.get(filename))) {
             System.out.println("*** No targets specified and no makefile found.  Stop.");
             System.exit(1);
-        }
+        }       
     
         try {
             List<String> lines = Files.readAllLines(Paths.get(filename));
