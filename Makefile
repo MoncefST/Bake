@@ -12,6 +12,7 @@ TESTDIR = ./tests/
 SOURCES := $(shell find $(SOURCEDIR) -name '*.java')
 
 all:
+	@chmod +x test.sh
 	@make clean
 	@make compile
 	@make jar
