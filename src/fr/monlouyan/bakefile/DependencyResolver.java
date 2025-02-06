@@ -77,7 +77,7 @@ public class DependencyResolver {
     private void detectCycle(String ruleName, Set<String> visited, Set<String> stack, String parent) {
         if (stack.contains(ruleName)) {
             if (parent != null) { 
-                System.out.println("make: Circular " + parent + " <- " + ruleName + " dependency dropped.");
+                System.out.println("bake: Circular " + parent + " <- " + ruleName + " dependency dropped.");
                 this.isCircular = true;
                 Rule parentRule = ruleMap.get(parent);
                 if (parentRule != null) {
