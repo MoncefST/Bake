@@ -1,6 +1,8 @@
 package fr.monlouyan.bakefile;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  * Classe utilitaire pour la gestion des timestamps des fichiers.
@@ -35,5 +37,16 @@ public class TimestampManager {
         long time1 = getTimestamp(file1);
         long time2 = getTimestamp(file2);
         return Long.compare(time1, time2);
+    }
+
+    /**
+     * Permet de formater un timestamp en une date lisible.
+     * @param timestamp Le timestamp à formater
+     * @return La date formatée
+     */
+    public static String formatTimestamp(long timestamp) {
+        if (timestamp == 0) return "N/A";
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        return sdf.format(new Date(timestamp));
     }
 }
