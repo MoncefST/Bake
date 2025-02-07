@@ -1,4 +1,8 @@
 FLAGS = -ansi -pedantic
+COMPILATEUR = gcc
+OPTIONS = -o
+EXECUTABLE = main
+SOURCE = main.c
 
-main: main.c
-	gcc $(FLAGS) -o main main.c
+$(EXECUTABLE): $(SOURCE)
+	 $(COMPILATEUR) $(FLAGS) $(OPTIONS) $(EXECUTABLE) $(SOURCE)

@@ -1,6 +1,10 @@
 FLAGS = -ansi -pedantic
 FLAGSS = $(FLAGS)
 FLAGSSS = $(FLAGSS)
+FLAGSSSS = $(FLAGSSS)
+FLAGSSSSS = $(FLAGSSSS)
+FLAGSSSSSS = $(FLAGSSSSS)
+FLAGSSSSSSS = $(FLAGSSSSSS)
 
 main: main.c
-	gcc $(FLAGSSS) -o main main.c
+	gcc $(FLAGSSSSSSS) -o main main.c
