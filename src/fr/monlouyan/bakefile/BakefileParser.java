@@ -6,6 +6,7 @@ import java.nio.file.Paths;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class BakefileParser {
     /**
@@ -17,19 +18,19 @@ public class BakefileParser {
      * Regex pour détecter les targets et leurs dépendances.
      * Format : "nom : dépendance1 dépendance2"
      */
-    private static final Pattern TARGET_PATTERN = Pattern.compile("^(\\S+)\\s*:\\s*(.*)$");
+    private static final Pattern TARGET_PATTERN = Pattern.compile("^(\\S+)\\s*:\\s*([^#]*?)\\s*(?:#.*)?$");
 
     /**
      * Regex pour détecter les lignes de commande associées à une target.
      * Format : "    gcc -o program program.c" (ligne indentée)
      */
-    private static final Pattern COMMAND_PATTERN = Pattern.compile("^\\t(.+)$");
+    private static final Pattern COMMAND_PATTERN = Pattern.compile("^\\t(.+?)(?:#.*)?$");
 
     /**
      * Regex pour détecter les définitions de variables.
      * Format : "FLAGS = -ansi -pedantic"
      */
-    private static final Pattern VARIABLE_PATTERN = Pattern.compile("^(\\w+)\\s*=\\s*(.*)$");
+    private static final Pattern VARIABLE_PATTERN = Pattern.compile("^(\\w+)\\s*=\\s*([^#]*?)\\s*(?:#.*)?$");
 
     /**
      * Première cible trouvée dans le fichier Bakefile.
@@ -46,6 +47,22 @@ public class BakefileParser {
         this.filename = filename;
         firstTarget = null;
     }
+
+	private List<String> splitDependencies(String depStr) {
+        if (depStr == null || depStr.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+        
+        // Remplacer les variables avant de split
+        String resolvedStr = replaceVariables(depStr.trim());
+        
+        // Split sur un ou plusieurs espaces et filtrer les chaînes vides
+        return Arrays.stream(resolvedStr.split("\\s+"))
+                    .map(String::trim)
+                    .filter(s -> !s.isEmpty())
+                    .collect(Collectors.toList());
+    }
+
 
     public List<Rule> parse() {
         List<Rule> rules = new ArrayList<>();
@@ -74,31 +91,32 @@ public class BakefileParser {
                     continue;
                 }
 
-                if (line.matches("^ +.*$")) { // Détecte les lignes commençant par des espaces
+                if (line.matches("^ +.*$")) {
                     System.err.println(filename + ":" + lineNumber + ": *** missing separator.  Stop.");
                     System.exit(1);
                 }
                 
                 if (varMatcher.matches()) {
-                    variables.put(varMatcher.group(1), varMatcher.group(2));
+                    // Stocke la variable en enlevant les espaces en début et fin
+                    variables.put(varMatcher.group(1), varMatcher.group(2).trim());
                 } else if (targetMatcher.matches()) {
                     if (currentTarget != null) {
                         rules.add(new Rule(
-                            replaceVariables(currentTarget), 
-                            replaceVariablesInList(dependencies), 
-                            replaceVariablesInList(commands), 
-                            phonyTargets.contains(currentTarget)
-                        ));
+							replaceVariables(currentTarget.trim()),
+							splitDependencies(dependencies.stream()
+								.collect(Collectors.joining(" "))),
+							replaceVariablesInList(commands),
+							phonyTargets.contains(currentTarget.trim())
+						));
                     }
     
                     currentTarget = targetMatcher.group(1);
-                    String depStr = targetMatcher.group(2).trim();
-                    dependencies = depStr.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(depStr.split("\\s+")));
-					
+					String depStr = targetMatcher.group(2);
+					dependencies = splitDependencies(depStr);
+
 					if (firstTarget == null) {
-						firstTarget = replaceVariables(currentTarget);
+						firstTarget = replaceVariables(currentTarget.trim());
 					}
-				
 
                     if (currentTarget.equals("clean")) {
                         phonyTargets.add(currentTarget);
@@ -106,16 +124,16 @@ public class BakefileParser {
                     
                     commands = new ArrayList<>();
                 } else if (commandMatcher.matches()) {
-                    commands.add(commandMatcher.group(1));
+                    commands.add(commandMatcher.group(1).trim());
                 }
             }
     
             if (currentTarget != null) {
                 rules.add(new Rule(
-                    replaceVariables(currentTarget),
+                    replaceVariables(currentTarget.trim()),
                     replaceVariablesInList(dependencies),
                     replaceVariablesInList(commands),
-                    phonyTargets.contains(currentTarget)
+                    phonyTargets.contains(currentTarget.trim())
                 ));
             }
     
@@ -134,14 +152,13 @@ public class BakefileParser {
             for (Map.Entry<String, String> entry : variables.entrySet()) {
                 String key = "$(" + entry.getKey() + ")";
                 if (result.contains(key)) {
-                    result = result.replace(key, entry.getValue());
+                    result = result.replace(key, entry.getValue().trim());
                     replaced = true;
                 }
             }
         } while (replaced);
-        return result;
+        return result.trim();
     }
-    
 
 	private List<String> replaceVariablesInList(List<String> items) {
         List<String> resolved = new ArrayList<>();
