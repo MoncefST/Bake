@@ -1,4 +1,4 @@
-# Test 2 : Compilation où le résultat existe déjà
+# Test 4 : Compilation où le résultat existe déjà OU est modifier
 
 ## 📌 Description  
 Ce test vérifie que si l’exécutable `Main.class` est déjà présent et que `Main.java`  
