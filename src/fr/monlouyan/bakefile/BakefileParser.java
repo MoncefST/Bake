@@ -23,7 +23,7 @@ public class BakefileParser {
      * Regex pour détecter les lignes de commande associées à une target.
      * Format : "    gcc -o program program.c" (ligne indentée)
      */
-    private static final Pattern COMMAND_PATTERN = Pattern.compile("^\\s+(.+)$");
+    private static final Pattern COMMAND_PATTERN = Pattern.compile("^\\t(.+)$");
 
     /**
      * Regex pour détecter les définitions de variables.
@@ -61,12 +61,24 @@ public class BakefileParser {
             String currentTarget = null;
             List<String> dependencies = new ArrayList<>();
             List<String> commands = new ArrayList<>();
+            int lineNumber = 0;
     
             for (String line : lines) {
+                lineNumber++;
+
                 Matcher varMatcher = VARIABLE_PATTERN.matcher(line);
                 Matcher targetMatcher = TARGET_PATTERN.matcher(line);
                 Matcher commandMatcher = COMMAND_PATTERN.matcher(line);
-    
+
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                if (line.matches("^ +.*$")) { // Détecte les lignes commençant par des espaces
+                    System.err.println(filename + ":" + lineNumber + ": *** missing separator.  Stop.");
+                    System.exit(1);
+                }
+                
                 if (varMatcher.matches()) {
                     // Stocke la variable
                     variables.put(varMatcher.group(1), varMatcher.group(2));
