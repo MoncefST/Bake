@@ -47,7 +47,8 @@ Cela permet d’optimiser la compilation en évitant de perdre du temps et des r
    ```
 2. Exécuter `bake` :  
    ```sh
-   bake
+   java -cp bakefile.jar fr.monlouyan.bakefile.Main
+javac Main.java
    ```
 3. **Attendu** :  
    - `bake` doit exécuter `javac Main.java` et créer `Main.class`.  
@@ -55,7 +56,8 @@ Cela permet d’optimiser la compilation en évitant de perdre du temps et des r
 ### **2️⃣ Étape 2 : Vérification sans modification**  
 1. Exécuter `bake` une seconde fois :  
    ```sh
-   bake
+   java -cp bakefile.jar fr.monlouyan.bakefile.Main
+javac Main.java
    ```
 2. **Attendu** :  
    - **Aucune recompilation** ne doit avoir lieu.  
@@ -68,7 +70,8 @@ Cela permet d’optimiser la compilation en évitant de perdre du temps et des r
    ```
 2. Exécuter `bake` :  
    ```sh
-   bake
+   java -cp bakefile.jar fr.monlouyan.bakefile.Main
+javac Main.java
    ```
 3. **Attendu** :  
    - `bake` détecte la modification et exécute `javac Main.java`.  
