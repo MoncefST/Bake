@@ -17,8 +17,11 @@ public class BakeEngine {
     }
 
     public static boolean hasRule(String target) {
-        // Vérifie si une règle existe pour créer cette cible
         return ruleMap.containsKey(target);
+    }
+
+    public static Rule getRule(String target) {
+        return ruleMap.get(target);
     }
     
     public void run() {
