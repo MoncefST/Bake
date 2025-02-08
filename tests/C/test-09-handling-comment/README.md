@@ -1,0 +1,1 @@
+On fait un test pour voir si le makefile gère bien les commentaires (ils peuvent être placée un peu partout)
