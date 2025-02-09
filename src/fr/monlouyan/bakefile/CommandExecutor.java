@@ -68,7 +68,7 @@ public class CommandExecutor {
         // 2. Aucune règle n'avait besoin d'être mise à jour
         // 3. On n'a PAS de commandes à exécuter
         else if (rule.getName().equals(BakefileParser.getFirstTarget()) && !needsUpdate && rule.getCommands().isEmpty()) {
-            System.out.println("bake: Nothing to be done for '" + rule.getName() + "'.");
+            System.out.println("bake: Nothing to be done for `" + rule.getName() + "'.");
         }
     }
 }
