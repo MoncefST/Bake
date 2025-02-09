@@ -1,0 +1,1 @@
+Quand il y a une erreur dans le code, ça affiche l'erreur + stop le programme exactement comme make.
