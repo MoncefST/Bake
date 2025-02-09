@@ -40,7 +40,7 @@ public class Rule {
             for (String dependency : dependencies) {
                 File depFile = new File(dependency);
                 if (!depFile.exists() && !dependency.isEmpty() && !BakeEngine.hasRule(dependency)) {
-                    System.out.println("bake: *** No rule to make target '" + dependency + "', needed by '" + name + "'.  Stop.");
+                    System.out.println("bake: *** No rule to make target `" + dependency + "', needed by '" + name + "'.  Stop.");
                     System.exit(1);
                 }
                 Rule depRule = BakeEngine.getRule(dependency);
@@ -78,7 +78,7 @@ public class Rule {
             boolean hasRule = BakeEngine.hasRule(dependency);
 
             if (!depFile.exists() && !dependency.isEmpty() && !hasRule) {
-                System.out.println("bake: *** No rule to make target '" + dependency + "', needed by '" + name + "'.  Stop.");
+                System.out.println("bake: *** No rule to make target `" + dependency + "', needed by '" + name + "'.  Stop.");
                 System.exit(1);
             }
 
