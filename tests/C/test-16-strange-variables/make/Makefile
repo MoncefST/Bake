@@ -1,40 +1,21 @@
-# Ce makefile viens de : https://iut-fbleau.fr/sitebp/doc_make/makefile/
-### VARIABLES ###
- 
-CC = gcc
+COMPILER = gcc
 CFLAGS = -Wall \
          -ansi \
          -pedantic
-LIBS = -lm
-EXE = exemple
-OFILES = extension.o \
-         main.o
- 
-### BUT PAR DEFAUT ###
- 
-but : ${EXE}
- 
-### REGLES ESSENTIELLES ###
- 
-extension.o : extension.h
- 
-main.o : extension.h
- 
-${EXE} : ${OFILES}
-	$(CC) $(CFLAGS) -o ${EXE} ${OFILES} ${LIBS}
- 
-### REGLES OPTIONNELLES ###
- 
-run : but
-	./${EXE}
- 
-clean :
-	-rm -f ${OFILES} ${EXE}
- 
-mrproper : clean but
- 
-### BUTS FACTICES ###
- 
-.PHONY : but clean mrproper
- 
-### FIN ###
+OUTPUT = program
+
+OBJS = main.o module.o
+
+# Règle principale
+$(OUTPUT): $(OBJS) 
+	$(COMPILER) $(CFLAGS) -o $(OUTPUT) $(OBJS) 
+
+main.o: main.c
+	$(COMPILER) $(CFLAGS) -c main.c -o main.o
+
+module.o: module.c
+	$(COMPILER) $(CFLAGS) -c module.c -o module.o
+
+clean:
+	rm -f $(OUTPUT) $(OBJS)
+
