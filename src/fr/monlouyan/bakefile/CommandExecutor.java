@@ -1,5 +1,6 @@
 package fr.monlouyan.bakefile;
 
+import java.io.File;
 import java.io.IOException;
 
 public class CommandExecutor {
@@ -37,9 +38,8 @@ public class CommandExecutor {
                     }
                     if (debug) System.out.println("Debug: Executing " + command);
                     ProcessBuilder pb = new ProcessBuilder("sh", "-c", command);
-					pb.inheritIO();
+                    pb.inheritIO();
                     Process process = pb.start();
-
 
                     // Attendre la fin du processus
                     int exitCode = process.waitFor();
@@ -55,19 +55,28 @@ public class CommandExecutor {
                 }
             }
         }
+
+        // Vérifier si cette règle est une cible directement demandée par l'utilisateur
+        boolean isRequestedTarget = BakeCLI.getTargets().contains(rule.getName()) || 
+                                   (BakeCLI.getTargets().isEmpty() && rule.getName().equals(BakefileParser.getFirstTarget()));
         
-        // On n'affiche le message "up to date" que si :
-        // 1. C'est la première cible
-        // 2. Aucune règle n'avait besoin d'être mise à jour
-        // 3. On a des commandes à exécuter
-        if (rule.getName().equals(BakefileParser.getFirstTarget()) && !needsUpdate && !rule.getCommands().isEmpty()) {
-            System.out.println("bake: `" + rule.getName() + "' is up to date.");
+        if (!isRequestedTarget || needsUpdate) {
+            // Si ce n'est pas une cible demandée ou si une mise à jour a été nécessaire,
+            // ne pas afficher de message
+            return;
         }
-        // On affiche "Nothing to be done" uniquement si :
-        // 1. C'est la première cible
-        // 2. Aucune règle n'avait besoin d'être mise à jour
-        // 3. On n'a PAS de commandes à exécuter
-        else if (rule.getName().equals(BakefileParser.getFirstTarget()) && !needsUpdate && rule.getCommands().isEmpty()) {
+
+        // Vérifier si la cible existe en tant que fichier
+        File targetFile = new File(rule.getName());
+        boolean fileExists = targetFile.exists();
+        
+        if (!rule.getCommands().isEmpty() && fileExists) {
+            // Si la cible a des commandes et existe en tant que fichier, 
+            // afficher "up to date"
+            System.out.println("bake: `" + rule.getName() + "' is up to date.");
+        } else {
+            // Si la cible n'a pas de commandes ou n'existe pas en tant que fichier,
+            // afficher "Nothing to be done"
             System.out.println("bake: Nothing to be done for `" + rule.getName() + "'.");
         }
     }

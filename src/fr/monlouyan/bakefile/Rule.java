@@ -44,6 +44,15 @@ public class Rule {
 				System.exit(1);
 			}
 		}
+
+		// Si le fichier cible n'existe pas et qu'il y a des commandes, il doit être mis à jour
+		File targetFile = new File(name);
+		if (!targetFile.exists() && !commands.isEmpty()) {
+			if (BakeCLI.isDebug()) {
+				System.out.println("Debug : Target file " + name + " does not exist and has commands, needs update");
+			}
+			return true;
+		}
 	
 		// Si la règle n'a pas de commandes, on vérifie seulement si une dépendance doit être mise à jour
 		if (commands.isEmpty()) {
@@ -60,7 +69,6 @@ public class Rule {
 		}
 	
 		// Pour les règles avec des commandes, on vérifie aussi les timestamps
-		File targetFile = new File(name);
 		if (BakeCLI.isDebug()){
 			System.out.println("Debug : Checking if target file " + name + " exist and is up to date");
 		}

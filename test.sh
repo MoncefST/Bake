@@ -100,6 +100,8 @@ tests_c=(
 	"test-13-dependancy-dont-exist"
 	"test-14-remove-source-and-rebuild"
 	"test-15-subdir-build"
+	"test-16-strange-variables"
+	"test-17-rule-without-command"
 )
 
 tests_java=(
