@@ -15,7 +15,7 @@ Ce test vérifie le comportement de `bake` comparé à `make` lorsqu'il existe d
 ## Structure du test
 
 ```
-test-03-circular-dependencies/
+test-03-circular/
 ├── README.md         # Ce fichier
 ├── bake/             
 │   ├── Bakefile      # Fichier de règles pour bake
