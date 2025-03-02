@@ -40,6 +40,6 @@ jar:
 	@make deploy-tests
 
 deploy-tests:
-	@echo "Deploying JAR to test directories..."
-	@find $(TESTDIR) -type d -exec cp $(JARNAME) {} \;
+	@echo "Deploying JAR to 'bake' directories..."
+	@find $(TESTDIR) -type d -name 'bake' -exec cp $(JARNAME) {} \;
 	@echo "Done."
