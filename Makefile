@@ -43,3 +43,8 @@ deploy-tests:
 	@echo "Deploying JAR to 'bake' directories..."
 	@find $(TESTDIR) -type d -name 'bake' -exec cp $(JARNAME) {} \;
 	@echo "Done."
+
+run_test:
+	@echo "Running tests..."
+	@java -cp build fr.monlouyan.bakefile.tests.BakeTestRunner
+	@echo "Done."
