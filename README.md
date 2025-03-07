@@ -35,7 +35,6 @@ Le répertoire **tests** contient une liste de tests pour vérifier que Bake ré
 	- **[C](./tests/C)** : Répertoire qui contient les tests en C.
 	- **[Java](./tests/Java)** : Répertoire qui contient les tests en Java.
 
-Les dossiers de test sont organisés par langage (C, Java) et chaque test possède son propre script `run_testXX.sh` pour exécuter les tests correspondants.
 
 ## Documentation
 Le répertoire **documentation** contient un rapport et des diagrammes détaillant le fonctionnement de Bake.
