@@ -32,8 +32,6 @@ Le répertoire **tests** contient une liste de tests pour vérifier que Bake ré
 - **[Accéder au répertoire de tests](./tests)** 
 - **Contenu**:
 	- **[README.md](./tests/README.md)** : Documentation qui explique l'utilisation des tests.
-	- **[C](./tests/C)** : Répertoire qui contient les tests en C.
-	- **[Java](./tests/Java)** : Répertoire qui contient les tests en Java.
 
 
 ## Documentation
