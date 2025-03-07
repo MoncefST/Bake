@@ -8,7 +8,6 @@ import java.util.ArrayList;
  * 
  * @author Moncef STITI
  * @version 1.0
- * @date 03/02/2025
  * @see Main
  */
 public class BakeCLI {
@@ -26,7 +25,6 @@ public class BakeCLI {
      * Constructeur de la classe BakeCLI
      * 
      * @param args Les arguments passés en ligne de commande
-     * @return void
      * @see Main
      */
     public BakeCLI(String[] args){
@@ -58,7 +56,7 @@ public class BakeCLI {
 
     /**
      * Permet de récupérer les arguments autres que "-d" passés en ligne de commande
-     * @return
+     * @return La liste des arguments
      */
     public static List<String> getTargets(){ return targets; }
 }

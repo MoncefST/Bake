@@ -6,18 +6,23 @@ import java.util.Date;
 
 /**
  * Classe utilitaire pour la gestion des timestamps des fichiers.
- * Dernière modification : 04/02/2025
  * 
  * @author Moncef STITI, Yanis HAMOUDI
  * @version 1.0
- * @date 04/02/2025
  */
 public class TimestampManager {
 
+	/**
+	 * Constructeur de TimestampManager.
+	 */
+	public TimestampManager() {
+		// Constructeur inutile
+	}
+
     /**
      * Récupère le timestamp d'un fichier.
-     * @param filePath Le chemin du fichier.
      * @return Le timestamp du fichier, ou 0 si le fichier n'existe pas.
+	 * @param file Le fichier
      */
     public static long getTimestamp(File file) {
         if (file.exists()) {

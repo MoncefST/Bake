@@ -2,16 +2,40 @@ package fr.monlouyan.bakefile;
 
 import java.util.*;
 
+/**
+ * Résolveur de dépendances entre les règles du fichier Bakefile.
+ * Cette classe est responsable de la résolution des dépendances entre les règles
+ * pour déterminer l'ordre dans lequel les règles doivent être
+ * 
+ * @author Moncef STITI, Yanis HAMOUDI, Louay DARDOURI
+ * @version 1.0
+ */
 public class DependencyResolver {
+
+	/*** true si le mode debug est activé, false sinon */
     private boolean debug;
+
+	/*** Map des règles indexées par leur nom */
     private Map<String, Rule> ruleMap;
+
+	/*** true si une dépendance circulaire est détectée, false sinon */
     private boolean isCircular;
-    
+	
+	/**
+	 * Constructeur de la classe DependencyResolver.
+	 * @param debug true si le mode debug est activé, false sinon
+	 */
     public DependencyResolver(boolean debug) {
         this.debug = debug;
         this.isCircular = false;
     }
 
+	/**
+	 * Résout les dépendances entre les règles.
+	 * @param allRules Liste de toutes les règles
+	 * @param requestedRules Liste des règles demandées
+	 * @return Liste 
+	 */
     public List<Rule> resolve(List<Rule> allRules, List<String> requestedRules) {
         List<Rule> rulesToBuild = new ArrayList<>();
         ruleMap = new HashMap<>();
@@ -64,6 +88,12 @@ public class DependencyResolver {
         return rulesToBuild;
     }
 
+	/**
+	 * Méthode de tri topologique pour résoudre les dépendances.
+	 * @param ruleName Nom de la règle
+	 * @param processed Set des règles déjà traitées
+	 * @param buildOrder Liste des règles dans l'ordre
+	 */
     private void topologicalSort(String ruleName, Set<String> processed, List<String> buildOrder) {
         if (!ruleMap.containsKey(ruleName) || processed.contains(ruleName)) {
             return;
@@ -85,7 +115,13 @@ public class DependencyResolver {
         buildOrder.add(ruleName);
     }
 
-    // La méthode detectCycle avec une modification pour les chemins home
+    /**
+	 * Méthode de détection des cycles dans les dépendances.
+	 * @param ruleName Nom de la règle
+	 * @param visited Set des règles déjà visitées
+	 * @param stack Set des règles en cours de traitement
+	 * @param parent Nom de la règle parente
+	 */
     private void detectCycle(String ruleName, Set<String> visited, Set<String> stack, String parent) {
         if (stack.contains(ruleName)) {
             if (parent != null) { 
@@ -121,6 +157,10 @@ public class DependencyResolver {
         }
     }
 
+	/**
+	 * Vérifie si une dépendance circulaire a été détectée.
+	 * @return true si une dépendance circulaire a été détectée, false sinon
+	 */
     public boolean isCircular() {
         return isCircular;
     }
