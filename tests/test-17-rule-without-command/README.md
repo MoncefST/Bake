@@ -8,7 +8,6 @@ dans les dépendances.
 - [Contenu des fichiers de règles](#contenu-des-fichiers-de-règles)
 - [Objectif du test](#objectif-du-test)
 - [Comment exécuter le test](#comment-exécuter-le-test)
-  - [Test automatique](#test-automatique)
   - [Test manuel](#test-manuel)
 - [Résultats attendus](#résultats-attendus)
 
@@ -20,9 +19,8 @@ test-17-rule-without-command/
 ├── bake/             
 │   ├── Bakefile      # Fichier de règles pour bake
 │   ├── bakefile.jar  # Exécutable de bake (JAR)
-├── make/
-│   ├── Makefile      # Fichier de règles pour make
-└── run_test17.sh     # Programme de test automatique
+└── make/
+    └── Makefile      # Fichier de règles pour make
 ```
 
 ## Contenu des fichiers de règles
