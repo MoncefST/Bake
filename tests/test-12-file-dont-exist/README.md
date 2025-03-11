@@ -8,7 +8,6 @@ L'exécution doit afficher une erreur et stopper la compilation.
 - [Contenu des fichiers de règles](#contenu-des-fichiers-de-règles)
 - [Objectif du test](#objectif-du-test)
 - [Comment exécuter le test](#comment-exécuter-le-test)
-  - [Test automatique](#test-automatique)
   - [Test manuel](#test-manuel)
 - [Résultats attendus](#résultats-attendus)
 
@@ -21,10 +20,9 @@ test-12-fichier-manquant/
 │   ├── Bakefile      # Fichier de règles pour bake
 │   ├── bakefile.jar  # Exécutable de bake (JAR)
 │   ├── (main.c manquant)  # Fichier source absent
-├── make/
-│   ├── Makefile      # Fichier de règles pour make
-│   ├── (main.c manquant)  # Fichier source absent
-└── run_test12.sh     # Programme de test automatique
+└── make/
+    ├── Makefile      # Fichier de règles pour make
+    └── (main.c manquant)  # Fichier source absent
 ```
 
 ## Contenu des fichiers de règles
@@ -50,20 +48,6 @@ Ce test vérifie que `bake` et `make` :
 4. Comparent les messages de sortie pour s'assurer que `bake` et `make` gèrent l'erreur de manière similaire.
 
 ## Comment exécuter le test
-
-### Test automatique
-
-1. Rendez le script de test exécutable :
-   ```bash
-   chmod +x run_test12.sh
-   ```
-
-2. Lancez le script de test :
-   ```bash
-   ./run_test12.sh
-   ```
-
-3. Consultez les résultats affichés dans le terminal et dans le fichier de log généré dans le répertoire `logs/`.
 
 ### Test manuel
 

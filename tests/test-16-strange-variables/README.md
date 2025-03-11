@@ -8,7 +8,6 @@ avec un caractère de continuation (`\`).
 - [Contenu des fichiers de règles](#contenu-des-fichiers-de-règles)
 - [Objectif du test](#objectif-du-test)
 - [Comment exécuter le test](#comment-exécuter-le-test)
-  - [Test automatique](#test-automatique)
   - [Test manuel](#test-manuel)
 - [Résultats attendus](#résultats-attendus)
 
@@ -22,11 +21,11 @@ test-16-variables-multi-lignes/
 │   ├── bakefile.jar  # Exécutable de bake (JAR)
 │   ├── main.c        # Fichier source principal
 │   ├── module.c      # Fichier source du module
-├── make/
-│   ├── Makefile      # Fichier de règles pour make
-│   ├── main.c        # Fichier source principal
-│   ├── module.c      # Fichier source du module
-└── run_test16.sh     # Programme de test automatique
+└── make/
+    ├── Makefile      # Fichier de règles pour make
+    ├── main.c        # Fichier source principal
+    └── module.c      # Fichier source du module
+
 ```
 
 ## Contenu des fichiers de règles
@@ -65,20 +64,6 @@ Ce test vérifie que `bake` et `make` :
 4. Comparent les messages de sortie pour s'assurer que `bake` et `make` gèrent les variables multi-lignes de manière similaire.
 
 ## Comment exécuter le test
-
-### Test automatique
-
-1. Rendez le script de test exécutable :
-   ```bash
-   chmod +x run_test16.sh
-   ```
-
-2. Lancez le script de test :
-   ```bash
-   ./run_test16.sh
-   ```
-
-3. Consultez les résultats affichés dans le terminal et dans le fichier de log généré dans le répertoire `logs/`.
 
 ### Test manuel
 

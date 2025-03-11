@@ -8,7 +8,6 @@ Ce test vérifie le comportement de `bake` comparé à `make` lorsque le fichier
 - [Objectif du test](#objectif-du-test)
 - [Scénario de test](#scénario-de-test)
 - [Comment exécuter le test](#comment-exécuter-le-test)
-  - [Test automatique](#test-automatique)
   - [Test manuel](#test-manuel)
 - [Résultats attendus](#résultats-attendus)
 - [Explications techniques](#explications-techniques)
@@ -22,10 +21,9 @@ test-22-future-timestamp/
 │   ├── Bakefile      # Fichier de règles pour bake
 │   ├── bakefile.jar  # Exécutable de bake (JAR)
 │   └── main.c        # Fichier source C (avec timestamp dans le futur)
-├── make/
-│   ├── Makefile      # Fichier de règles pour make
-│   └── main.c        # Fichier source C (avec timestamp dans le futur)
-└── run_test22.sh     # Programme de test automatique
+└── make/
+    ├── Makefile      # Fichier de règles pour make
+    └── main.c        # Fichier source C (avec timestamp dans le futur)
 ```
 
 ## Contenu des fichiers de règles
@@ -50,20 +48,6 @@ Le test suit les étapes suivantes :
 4. Vérifier si les exécutables sont reconstruits ou non
 
 ## Comment exécuter le test
-
-### Test automatique
-
-1. Rendez le script de test exécutable :
-   ```
-   chmod +x run_test22.sh
-   ```
-
-2. Lancez le script de test :
-   ```
-   ./run_test22.sh
-   ```
-
-3. Consultez les résultats affichés dans le terminal et dans le fichier de log généré dans le répertoire `logs/`.
 
 ### Test manuel
 

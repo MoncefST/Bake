@@ -7,7 +7,6 @@ Ce test vérifie si `bake` et `make` peuvent compiler un fichier source situé d
 - [Contenu des fichiers de règles](#contenu-des-fichiers-de-règles)
 - [Objectif du test](#objectif-du-test)
 - [Comment exécuter le test](#comment-exécuter-le-test)
-  - [Test automatique](#test-automatique)
   - [Test manuel](#test-manuel)
 - [Résultats attendus](#résultats-attendus)
 
@@ -22,12 +21,11 @@ test-15-sous-repertoires/
 │   ├── src/
 │   │   ├── main.c    # Fichier source principal
 │   ├── build/        # Dossier où sera placé l'exécutable
-├── make/
-│   ├── Makefile      # Fichier de règles pour make
-│   ├── src/
-│   │   ├── main.c    # Fichier source principal
-│   ├── build/        # Dossier où sera placé l'exécutable
-└── run_test15.sh     # Programme de test automatique
+└── make/
+    ├── Makefile      # Fichier de règles pour make
+    ├── src/
+    │   ├── main.c    # Fichier source principal
+    └── build/        # Dossier où sera placé l'exécutable
 ```
 
 ## Contenu des fichiers de règles
@@ -52,20 +50,6 @@ Ce test vérifie que `bake` et `make` :
 4. Comparent les messages de sortie pour s'assurer que `bake` et `make` gèrent correctement les sous-répertoires.
 
 ## Comment exécuter le test
-
-### Test automatique
-
-1. Rendez le script de test exécutable :
-   ```bash
-   chmod +x run_test15.sh
-   ```
-
-2. Lancez le script de test :
-   ```bash
-   ./run_test15.sh
-   ```
-
-3. Consultez les résultats affichés dans le terminal et dans le fichier de log généré dans le répertoire `logs/`.
 
 ### Test manuel
 
