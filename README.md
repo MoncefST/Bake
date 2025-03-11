@@ -33,6 +33,14 @@ Le répertoire **tests** contient une liste de tests pour vérifier que Bake ré
 - **Contenu**:
 	- **[README.md](./tests/README.md)** : Documentation qui explique l'utilisation des tests.
 
+Pour générer et visualiser la documentation JavaDoc :
+```bash
+# Générer uniquement la JavaDoc
+make javadoc
+
+# Générer et afficher la JavaDoc dans votre navigateur
+make see-javadoc
+```
 
 ## Documentation
 Le répertoire **documentation** contient un rapport et des diagrammes détaillant le fonctionnement de Bake.
