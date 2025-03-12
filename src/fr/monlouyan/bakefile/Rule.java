@@ -103,6 +103,12 @@ public class Rule {
             
             File depFile = new File(dependency);
             boolean hasRule = BakeEngine.hasRule(dependency);
+            
+            // Ignorer les options de compilation qui pourraient avoir un ':' dedans
+            if (dependency.startsWith("-") || dependency.contains(":")) {
+                continue;
+            }
+            
             if (!depFile.exists() && !dependency.isEmpty() && !hasRule) {
                 System.out.println("bake: *** No rule to make target `" + dependency + "', needed by `" + name + "'.  Stop.");
                 System.exit(2);
@@ -121,8 +127,8 @@ public class Rule {
         // Si la règle n'a pas de commandes, on vérifie seulement si une dépendance doit être mise à jour
         if (commands.isEmpty()) {
             for (String dependency : dependencies) {
-                // Skip dependencies with tilde in path
-                if (dependency.startsWith("~")) {
+                // Skip dependencies with tilde in path or compiler options
+                if (dependency.startsWith("~") || dependency.startsWith("-") || dependency.contains(":")) {
                     continue;
                 }
                 
@@ -151,8 +157,8 @@ public class Rule {
         long currentTime = System.currentTimeMillis();
         
         for (String dependency : dependencies) {
-            // Skip dependencies with tilde in path
-            if (dependency.startsWith("~")) {
+            // Skip dependencies with tilde in path or compiler options
+            if (dependency.startsWith("~") || dependency.startsWith("-") || dependency.contains(":")) {
                 continue;
             }
             
