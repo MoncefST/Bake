@@ -79,14 +79,6 @@ public class DependencyResolver {
                 continue;
             }
             
-            // Ignorer les options de compilation qui pourraient avoir été mal interprétées comme des règles
-            if (ruleName.startsWith("-") || ruleName.contains(":")) {
-                if (debug) {
-                    System.out.println("Debug: Skipping compiler option: " + ruleName);
-                }
-                continue;
-            }
-            
             Rule rule = ruleMap.get(ruleName);
             if (rule != null) {
                 rulesToBuild.add(rule);
@@ -116,12 +108,6 @@ public class DependencyResolver {
             if (dep.startsWith("~")) {
                 continue;
             }
-            
-            // Ignorer les options de compilation qui pourraient avoir un ':' dedans
-            if (dep.startsWith("-") || dep.contains(":")) {
-                continue;
-            }
-            
             topologicalSort(dep, processed, buildOrder);
         }
         
@@ -159,11 +145,6 @@ public class DependencyResolver {
                 for (String dependency : dependenciesCopy) {
                     // Skip dependencies with tilde in path
                     if (dependency.startsWith("~")) {
-                        continue;
-                    }
-                    
-                    // Ignorer les options de compilation qui pourraient avoir un ':' dedans
-                    if (dependency.startsWith("-") || dependency.contains(":")) {
                         continue;
                     }
                     
