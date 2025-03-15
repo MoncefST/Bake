@@ -21,6 +21,9 @@ public class Rule {
 	
 	/*** Liste des commandes */
     private List<String> commands;
+    
+    /*** Liste des commandes d'affichage (pour préserver la mise en page originale) */
+    private List<List<String>> displayCommands;
 
 	/*** true si la règle est phony, false sinon */
     private boolean isPhony;
@@ -30,12 +33,15 @@ public class Rule {
 	 * @param name Nom de la règle
 	 * @param dependencies Liste des dépendances
 	 * @param commands Liste des commandes
+     * @param displayCommands Liste des commandes formatées pour affichage
 	 * @param isPhony true si la règle est phony, false sinon
 	 */
-    public Rule(String name, List<String> dependencies, List<String> commands, boolean isPhony) {
+    public Rule(String name, List<String> dependencies, List<String> commands, 
+               List<List<String>> displayCommands, boolean isPhony) {
         this.name = name;
         this.dependencies = dependencies;
         this.commands = commands;
+        this.displayCommands = displayCommands;
         this.isPhony = isPhony;
     }
 
@@ -56,6 +62,12 @@ public class Rule {
 	 * @return La liste des commandes
 	 */
     public List<String> getCommands() { return commands; }
+    
+    /**
+	 * Récupère la liste des commandes formatées pour affichage.
+	 * @return La liste des commandes formatées
+	 */
+    public List<List<String>> getDisplayCommands() { return displayCommands; }
 
 	/**
 	 * Vérifie si la règle est phony.
@@ -76,6 +88,16 @@ public class Rule {
     public boolean needsUpdate() {
         if (BakeCLI.isDebug()){
             System.out.println("Debug : Checking if rule " + name + " needs update");
+            System.out.println("Debug : Rule has " + commands.size() + " commands:");
+            for (int i = 0; i < commands.size(); i++) {
+                System.out.println("Debug : Command " + (i+1) + ": [" + commands.get(i) + "]");
+            }
+            System.out.println("Debug : Rule has " + dependencies.size() + " dependencies:");
+            for (String dep : dependencies) {
+                System.out.println("Debug : Dependency: [" + dep + "]");
+            }
+            File targetFile = new File(name);
+            System.out.println("Debug : Target file '" + name + "' exists: " + targetFile.exists());
         }
     
         // Les règles phony sont toujours mises à jour
