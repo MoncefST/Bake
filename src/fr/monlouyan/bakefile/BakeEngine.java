@@ -3,6 +3,7 @@ package fr.monlouyan.bakefile;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Moteur principal de l'application Bake.
@@ -85,4 +86,12 @@ public class BakeEngine {
             executor.execute(rule);
         }
     }
+
+	/**
+	 * Récupère les noms de toutes les règles.
+	 * @return Un ensemble contenant les noms de toutes les règles
+	 */
+	public static Set<String> getAllRuleNames() {
+		return ruleMap.keySet();
+	}
 }
