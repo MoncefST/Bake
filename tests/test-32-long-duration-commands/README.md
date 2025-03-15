@@ -1,1 +1,0 @@
-on test ce que ça fait de faire attendre bake. par exemple il doit attendre 5 secondes au lieu de faire des trucs instantantées comme d'habitude 
