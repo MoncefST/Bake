@@ -96,7 +96,7 @@ public class Rule {
             for (String dep : dependencies) {
                 System.out.println("Debug : Dependency: [" + dep + "]");
             }
-            File targetFile = new File(name);
+            File targetFile = new File(cleanFileName(name));
             System.out.println("Debug : Target file '" + name + "' exists: " + targetFile.exists());
         }
     
@@ -123,7 +123,7 @@ public class Rule {
                 continue;
             }
             
-            File depFile = new File(dependency);
+            File depFile = new File(cleanFileName(dependency));
             boolean hasRule = BakeEngine.hasRule(dependency);
             if (!depFile.exists() && !dependency.isEmpty() && !hasRule) {
                 System.out.println("bake: *** No rule to make target `" + dependency + "', needed by `" + name + "'.  Stop.");
@@ -132,7 +132,7 @@ public class Rule {
         }
 
         // Si le fichier cible n'existe pas et qu'il y a des commandes, il doit être mis à jour
-        File targetFile = new File(name);
+        File targetFile = new File(cleanFileName(name));
         if (!targetFile.exists() && !commands.isEmpty()) {
             if (BakeCLI.isDebug()) {
                 System.out.println("Debug : Target file " + name + " does not exist and has commands, needs update");
@@ -178,7 +178,7 @@ public class Rule {
                 continue;
             }
             
-            File depFile = new File(dependency);
+            File depFile = new File(cleanFileName(dependency));
             if (!depFile.exists()) {
                 continue;
             }
@@ -220,4 +220,17 @@ public class Rule {
         
         return false;
     }
+
+	/**
+	* Nettoie un nom de fichier en enlevant les guillemets si nécessaire.
+	* @param name Le nom du fichier à nettoyer
+	* @return Le nom du fichier sans guillemets
+	*/
+   private String cleanFileName(String name) {
+	   // Enlever les guillemets au début et à la fin si présents
+	   if (name.startsWith("\"") && name.endsWith("\"")) {
+		   return name.substring(1, name.length() - 1);
+	   }
+	   return name;
+   }
 }
