@@ -50,6 +50,7 @@ public class CommandExecutor {
     public void execute(Rule rule) {
         // On vérifie d'abord si cette règle a besoin d'être mise à jour
         boolean ruleNeedsUpdate = rule.needsUpdate();
+
         if (ruleNeedsUpdate) {
             needsUpdate = true;  // Au moins une règle doit être mise à jour
             
@@ -89,7 +90,7 @@ public class CommandExecutor {
 				actualCommand = actualCommand.substring(1).trim();
 			}
 
-            if (isCircular){
+            if (isCircular && needsUpdate){
 				if (!silent && displayLines != null && !displayLines.isEmpty()) {
 					boolean isFirstLine = true;
 					for (String line : displayLines) {
