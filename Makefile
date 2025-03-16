@@ -2,7 +2,7 @@
 PACKAGE = fr.monlouyan.bakefile
 ENTRY = Main
 BUILDDIR = ./build/
-DOCDIR = ./doc/
+DOCDIR = ./documentation/javadoc
 JARNAME = bakefile.jar
 CLASSP = ./build
 MANIFESTPATH = Manifest.MF
