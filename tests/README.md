@@ -4,8 +4,8 @@ Cette suite de tests compare le comportement de `bake` à celui de `make` pour v
 
 ## Table des tests
 
-| N° | Nom du test | Description |
-|----|-------------|-------------|
+| N°  | Nom du test | Description |
+|---- |-------------|-------------|
 | [01](#test-01-from-nothing) | Compilation depuis zéro | Vérifie la compilation d'un programme à partir de rien |
 | [02](#test-02-already-exist) | Fichier déjà existant | Teste le comportement quand l'exécutable est déjà présent |
 | [03](#test-03-circular) | Dépendances circulaires | Teste la détection des dépendances circulaires |
@@ -37,6 +37,10 @@ Cette suite de tests compare le comportement de `bake` à celui de `make` pour v
 | [29](#test-29-variable-dont-exist) | Variables inexistantes | Teste le comportement lorsqu'une variable non définie est utilisée |
 | [30](#test-30-command-chaining-operators) | Chaînage de commandes | Vérifie l'utilisation des opérateurs `&&`, `||`, `;` |
 | [31](#test-31-redirection) | Redirections I/O | Vérifie la gestion des redirections (`>`, `>>`, `<`) et pipes (`|`) |
+| [32](#test-32-exit) | Gestion de `exit` | Teste le comportement des commandes `exit` pour arrêter l'exécution |
+
+## Détails des nouveaux tests
+
 
 ## Détails des tests
 
@@ -194,3 +198,9 @@ Vérifie l'utilisation des opérateurs `&&`, `||` et `;` pour chaîner plusieurs
 [Test détaillé](test-31-redirection/)
 
 Teste la gestion des redirections d'entrée et de sortie (`>`, `>>`, `<`) ainsi que des pipes (`|`) dans `bake` et `make`.
+
+
+### Test 32: Gestion de `exit`
+[Test détaillé](test-32-exit/)
+
+Vérifie comment `bake` et `make` gèrent les commandes `exit` qui arrêtent l'exécution.
