@@ -75,13 +75,7 @@ public class DependencyResolver {
         
         // Construire la liste finale des règles dans l'ordre
         for (String ruleName : buildOrder) {
-            // Skip rules with tilde in path (home directory) to match make behavior
-            if (ruleName.startsWith("~")) {
-                if (debug) {
-                    System.out.println("Debug: Skipping home directory path in resolution: " + ruleName);
-                }
-                continue;
-            }
+
             
             Rule rule = ruleMap.get(ruleName);
             if (rule != null) {
@@ -108,10 +102,6 @@ public class DependencyResolver {
         
         // D'abord traiter les dépendances
         for (String dep : rule.getDependencies()) {
-            // Skip dependencies with tilde in path
-            if (dep.startsWith("~")) {
-                continue;
-            }
             topologicalSort(dep, processed, buildOrder);
         }
         
@@ -147,10 +137,6 @@ public class DependencyResolver {
             if (rule != null) {
                 List<String> dependenciesCopy = new ArrayList<>(rule.getDependencies());
                 for (String dependency : dependenciesCopy) {
-                    // Skip dependencies with tilde in path
-                    if (dependency.startsWith("~")) {
-                        continue;
-                    }
                     
                     if (ruleMap.containsKey(dependency)) {
                         detectCycle(dependency, visited, stack, ruleName);

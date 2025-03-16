@@ -108,20 +108,8 @@ public class Rule {
             return true;
         }
     
-        // Skip targets with tilde in path (home directory) to match make behavior
-        if (name.startsWith("~")) {
-            if (BakeCLI.isDebug()) {
-                System.out.println("Debug : Skipping home directory path: " + name);
-            }
-            return false;
-        }
-    
         // Vérifier d'abord toutes les dépendances avant d'exécuter quoi que ce soit
         for (String dependency : dependencies) {
-            // Skip dependencies with tilde in path
-            if (dependency.startsWith("~")) {
-                continue;
-            }
             
             File depFile = new File(cleanFileName(dependency));
             boolean hasRule = BakeEngine.hasRule(dependency);
@@ -143,10 +131,6 @@ public class Rule {
         // Si la règle n'a pas de commandes, on vérifie seulement si une dépendance doit être mise à jour
         if (commands.isEmpty()) {
             for (String dependency : dependencies) {
-                // Skip dependencies with tilde in path
-                if (dependency.startsWith("~")) {
-                    continue;
-                }
                 
                 Rule depRule = BakeEngine.getRule(dependency);
                 if (depRule != null && depRule.needsUpdate()) {
@@ -173,10 +157,6 @@ public class Rule {
         long currentTime = System.currentTimeMillis();
         
         for (String dependency : dependencies) {
-            // Skip dependencies with tilde in path
-            if (dependency.startsWith("~")) {
-                continue;
-            }
             
             File depFile = new File(cleanFileName(dependency));
             if (!depFile.exists()) {

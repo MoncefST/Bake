@@ -56,9 +56,6 @@ public class CommandExecutor {
             
             // Vérifier les timestamps des dépendances pour détecter ceux dans le futur
             for (String dependency : rule.getDependencies()) {
-                if (dependency.startsWith("~")) {
-                    continue;
-                }
                 
                 File depFile = new File(dependency);
                 if (depFile.exists() && TimestampManager.getTimestamp(depFile) > System.currentTimeMillis()) {
