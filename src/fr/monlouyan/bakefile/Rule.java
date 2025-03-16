@@ -99,6 +99,14 @@ public class Rule {
             File targetFile = new File(cleanFileName(name));
             System.out.println("Debug : Target file '" + name + "' exists: " + targetFile.exists());
         }
+
+		boolean isRequestedTarget = BakeCLI.getTargets().contains(name) || 
+                            (BakeCLI.getTargets().isEmpty() && name.equals(BakefileParser.getFirstTarget()));
+		
+		// Traiter les chemins commençant par ~ de manière spéciale
+		if (name.startsWith("~") && !isRequestedTarget) {
+			return false;  
+		}
     
         // Les règles phony sont toujours mises à jour
         if (isPhony) {
