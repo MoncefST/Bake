@@ -78,5 +78,8 @@ Le répertoire **documentation** contient un rapport et des diagrammes détailla
 ## Remerciements
 Un grand merci à Lenny FOULOU, Khalid Chenouna et Thomas Rognant qui ont accepté d'échanger des tests avec nous, nous permettant d'avoir une autre vision des problèmes.
 
+## Note
+Nous avons obtenu une note de 16,50/20, qui est la meilleure note attribuée pour ce projet.
+
 
 ![Image](https://dwarves.iut-fbleau.fr/~stiti/SUIVI-PROJET/DEV3.2/image.php)
